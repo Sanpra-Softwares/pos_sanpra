@@ -27,6 +27,7 @@ app_license = "mit"
 # include js, css files in header of desk.html
 # app_include_css = "/assets/pos_sanpra/css/pos_sanpra.css"
 # app_include_js = "/assets/pos_sanpra/js/pos_sanpra.js"
+app_include_js = "/assets/pos_sanpra/js/pos_weighed_bag.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/pos_sanpra/css/pos_sanpra.css"
@@ -137,13 +138,12 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"POS Invoice": {
+		"on_submit": "pos_sanpra.weighed_bag.on_pos_submit",
+		"on_cancel": "pos_sanpra.weighed_bag.on_pos_cancel",
+	}
+}
 
 # Scheduled Tasks
 # ---------------
@@ -241,4 +241,3 @@ app_license = "mit"
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
-
